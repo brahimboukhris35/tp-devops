@@ -28,7 +28,7 @@ jobs:
 
       - name: Executer les tests
         run: |
-          pytest tests/ -v --cov=app --cov-report=term-missing
+          python -m pytest tests/ -v --cov=app --cov-report=term-missing
 
       - name: Verifier la qualite du code
         run: |
