@@ -1,5 +1,7 @@
 
-"""Règles métier pures (sans base ni réseau) : idéales pour des tests unitaires rapides."""
+"""Règles métier pures (sans base ni réseau) :
+idéales pour des tests unitaires rapides.
+"""
 
 TAUX_TVA = 0.19  # taux de TVA normal appliqué dans le TP
 
