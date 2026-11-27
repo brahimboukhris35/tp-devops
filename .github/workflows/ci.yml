@@ -1,11 +1,12 @@
 
-name: Pipeline CI - Tests Python
+name: Pipeline CI/CD - Tests Python
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -32,4 +33,20 @@ jobs:
 
       - name: Verifier la qualite du code
         run: |
-          flake8 app tests
+          python -m flake8 app tests
+
+  deploy:
+    name: Deploiement staging
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Simuler un deploiement
+        run: |
+          echo "Deploiement de la version ${{ github.sha }} vers l'environnement de staging..."
+          echo "Auteur du commit : ${{ github.actor }}"
+          echo "Deploiement termine."
