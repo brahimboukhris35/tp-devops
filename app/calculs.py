@@ -3,7 +3,7 @@
 idéales pour des tests unitaires rapides.
 """
 
-TAUX_TVA = 0.18  # taux de TVA normal appliqué dans le TP
+TAUX_TVA = 0.19
 
 
 def calculer_tva(montant_ht: float, taux: float = TAUX_TVA) -> float:
